@@ -6,7 +6,7 @@
 //          k6/grpc-stream-benchmark.js
 
 import grpc from 'k6/net/grpc';
-import { check, sleep } from 'k6';
+import { check } from 'k6';
 import { Trend, Counter } from 'k6/metrics';
 
 const TARGET = __ENV.TARGET || '127.0.0.1:50051';
@@ -81,8 +81,4 @@ export default () => {
 
   stream.write(data);
   stream.end();
-
-  // Give the async stream events a chance to be delivered/processed before
-  // this iteration ends.
-  sleep(Math.max(0.05, (SERVER_DELAY_MS * STREAM_COUNT) / 1000 + 0.2));
 };

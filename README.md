@@ -20,12 +20,16 @@ Both APIs accept the same parameters so conditions can be kept identical:
 ## Requirements
 
 - Node.js 18+
+- Python 3.10+
 - `k6` installed and available in PATH
 
 ## Install
 
 ```bash
 npm install
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ## Start the benchmark server
@@ -35,7 +39,7 @@ npm start
 ```
 
 This starts both the gRPC server (port `50051`) and the REST server (port
-`3000`) in a single process (`src/server.js`).
+`3000`) in a single process (`src/server.py`).
 
 The `bench:*` npm scripts now start that server automatically, wait for
 `GET /health`, run k6, and then stop the server when the benchmark ends.
@@ -58,6 +62,28 @@ npm run bench:grpc:load
 npm run bench:rest:load
 npm run bench:grpc:stream:load
 npm run bench:rest:stream:load
+```
+
+## Stream commands (k6 + Python)
+
+```bash
+npm run bench:grpc:stream
+npm run bench:fastapi:stream
+```
+
+## Generate stream comparison report
+
+Runs gRPC stream and FastAPI stream benchmark sequentially, then writes a
+final Markdown report and raw k6 summaries to `reports/`.
+
+```bash
+npm run bench:stream:report
+```
+
+Optional overrides:
+
+```bash
+DURATION=20s RPS=30 STREAM_COUNT=10 npm run bench:stream:report
 ```
 
 ## Keep conditions identical for fair comparison
@@ -117,6 +143,7 @@ If you see `http_req_failed`/failed checks or connection errors during the
 resource limit rather than a real correctness bug:
 
 - Make sure only one instance of `node src/server.js` is running, and
+- Make sure only one instance of `python3 src/server.py` is running, and
   restart it between runs so leftover sockets from a previous test don't
   pile up.
 - Check your file-descriptor limit with `ulimit -n`. If it's low (e.g. the
@@ -130,7 +157,7 @@ resource limit rather than a real correctness bug:
   failed. Only `checks_failed` / `http_req_failed` / `grpc` check failures
   indicate an actual failed request.
 
-The server (`src/server.js`) is already hardened for this kind of load: it
+The server (`src/server.py`) is already hardened for this kind of load: it
 raises the HTTP `keepAliveTimeout`/`headersTimeout` (avoiding races between
 k6 reusing a keep-alive socket and the server closing it as idle), enlarges
 the gRPC server's concurrent-stream limit, and catches uncaught
@@ -143,12 +170,16 @@ storms at high RPS.
 
 ```
 src/
-  server.js          gRPC + REST server implementing Ping/PingStream
+  server.py          Python FastAPI + gRPC server implementing Ping/PingStream
   quickpizza.proto    Benchmark service definition (Ping, PingStream)
+  quickpizza_pb2.py   generated protobuf models
+  quickpizza_pb2_grpc.py generated gRPC service stubs
   grcp_examples.js    Unrelated reference example (public demo service)
 k6/
   grpc-benchmark.js          gRPC unary benchmark
   rest-benchmark.js          REST unary benchmark
   grpc-stream-benchmark.js   gRPC server-streaming benchmark
   rest-stream-benchmark.js   REST "streaming" (NDJSON) benchmark
+scripts/
+  stream-report.js           runs stream benchmarks and generates final report
 ```
