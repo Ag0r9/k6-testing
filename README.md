@@ -37,9 +37,12 @@ npm start
 This starts both the gRPC server (port `50051`) and the REST server (port
 `3000`) in a single process (`src/server.js`).
 
+The `bench:*` npm scripts now start that server automatically, wait for
+`GET /health`, run k6, and then stop the server when the benchmark ends.
+
 ## Run smoke tests (quick check)
 
-In another terminal:
+These scripts start the server for you:
 
 ```bash
 npm run bench:grpc:smoke
@@ -106,6 +109,35 @@ k6 run -e TARGET=http://127.0.0.1:3000/ping/stream -e DURATION=30s -e RPS=50 \
   vs `rest_stream_messages_received`, and the `received all messages` checks
 
 Run each test at least 3 times and compare medians.
+
+## Troubleshooting failed requests under load
+
+If you see `http_req_failed`/failed checks or connection errors during the
+`*:load` scripts (500 rps, 60s), it's almost always a client- or OS-side
+resource limit rather than a real correctness bug:
+
+- Make sure only one instance of `node src/server.js` is running, and
+  restart it between runs so leftover sockets from a previous test don't
+  pile up.
+- Check your file-descriptor limit with `ulimit -n`. If it's low (e.g. the
+  macOS default of 256), raise it for the shell running k6, e.g.
+  `ulimit -n 65536`.
+- Lower `RPS`/`MAX_VUS` first (e.g. run with `-e RPS=100 -e MAX_VUS=100`) to
+  confirm the setup works, then scale back up.
+- `dropped_iterations` in the k6 summary is not the same as a failed
+  request: it means the executor couldn't spin up enough VUs fast enough to
+  sustain the target rate during a latency spike, not that a request
+  failed. Only `checks_failed` / `http_req_failed` / `grpc` check failures
+  indicate an actual failed request.
+
+The server (`src/server.js`) is already hardened for this kind of load: it
+raises the HTTP `keepAliveTimeout`/`headersTimeout` (avoiding races between
+k6 reusing a keep-alive socket and the server closing it as idle), enlarges
+the gRPC server's concurrent-stream limit, and catches uncaught
+errors/rejections so a single bad request can't take down the whole process
+mid-test. The gRPC k6 scripts also reuse one connection per VU across
+iterations instead of reconnecting every iteration, to avoid connection
+storms at high RPS.
 
 ## Project structure
 

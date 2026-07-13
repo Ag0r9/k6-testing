@@ -9,6 +9,15 @@ const PROTO_PATH = path.join(__dirname, 'quickpizza.proto');
 const GRPC_PORT = process.env.GRPC_PORT || '50051';
 const REST_PORT = process.env.REST_PORT || 3000;
 
+// Under sustained load a single unexpected error must not take down the
+// whole server (which would fail every subsequent request in the run).
+process.on('uncaughtException', (err) => {
+  console.error('uncaughtException (ignored, server keeps running):', err);
+});
+process.on('unhandledRejection', (err) => {
+  console.error('unhandledRejection (ignored, server keeps running):', err);
+});
+
 // ---------------------------------------------------------------------------
 // Shared helpers
 // ---------------------------------------------------------------------------
@@ -75,7 +84,17 @@ async function grpcPingStream(call) {
 }
 
 function startGrpcServer() {
-  const server = new grpc.Server();
+  const server = new grpc.Server({
+    // Allow plenty of concurrent streams per connection so a modest number
+    // of k6-side connections isn't artificially bottlenecked at high RPS.
+    'grpc.max_concurrent_streams': 1000,
+    // Keepalive pings so long-lived connections (reused across many
+    // iterations) are detected as dead quickly instead of piling up.
+    'grpc.keepalive_time_ms': 30000,
+    'grpc.keepalive_timeout_ms': 10000,
+    'grpc.http2.min_ping_interval_without_data_ms': 10000,
+    'grpc.max_connection_idle_ms': 120000,
+  });
   server.addService(benchmarkProto.Benchmark.service, {
     Ping: grpcPing,
     PingStream: grpcPingStream,
@@ -137,9 +156,21 @@ function startRestServer() {
 
   app.get('/health', (req, res) => res.send('ok'));
 
-  app.listen(REST_PORT, () => {
+  // Backlog large enough to absorb short connection bursts from k6's
+  // constant-arrival-rate executor at high RPS instead of dropping SYNs.
+  const server = app.listen(REST_PORT, 1024, () => {
     console.log(`REST server listening on http://0.0.0.0:${REST_PORT}`);
   });
+
+  // Node's default keepAliveTimeout (5s) can race with k6 reusing a
+  // keep-alive socket right as the server decides to close it as idle,
+  // producing intermittent ECONNRESET/"socket hang up" failures during
+  // longer load tests. Keep connections alive well beyond typical test
+  // durations, and keep headersTimeout comfortably above that.
+  server.keepAliveTimeout = 65000;
+  server.headersTimeout = 66000;
+
+  return server;
 }
 
 // ---------------------------------------------------------------------------

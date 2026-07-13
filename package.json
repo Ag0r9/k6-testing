@@ -7,14 +7,14 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "bench:grpc:smoke": "k6 run -e DURATION=10s -e RPS=50 -e PRE_ALLOCATED_VUS=5 -e MAX_VUS=20 k6/grpc-benchmark.js",
-    "bench:grpc:load": "k6 run -e DURATION=60s -e RPS=500 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 k6/grpc-benchmark.js",
-    "bench:rest:smoke": "k6 run -e DURATION=10s -e RPS=50 -e PRE_ALLOCATED_VUS=5 -e MAX_VUS=20 k6/rest-benchmark.js",
-    "bench:rest:load": "k6 run -e DURATION=60s -e RPS=500 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 k6/rest-benchmark.js",
-    "bench:grpc:stream:smoke": "k6 run -e DURATION=10s -e RPS=20 -e PRE_ALLOCATED_VUS=5 -e MAX_VUS=20 -e STREAM_COUNT=20 k6/grpc-stream-benchmark.js",
-    "bench:grpc:stream:load": "k6 run -e DURATION=60s -e RPS=100 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 -e STREAM_COUNT=20 k6/grpc-stream-benchmark.js",
-    "bench:rest:stream:smoke": "k6 run -e DURATION=10s -e RPS=20 -e PRE_ALLOCATED_VUS=5 -e MAX_VUS=20 -e STREAM_COUNT=20 k6/rest-stream-benchmark.js",
-    "bench:rest:stream:load": "k6 run -e DURATION=60s -e RPS=100 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 -e STREAM_COUNT=20 k6/rest-stream-benchmark.js"
+    "bench:grpc:smoke": "node scripts/run-benchmark.js -- k6 run -e DURATION=10s -e RPS=50 -e PRE_ALLOCATED_VUS=5 -e MAX_VUS=20 k6/grpc-benchmark.js",
+    "bench:grpc:load": "node scripts/run-benchmark.js -- k6 run -e DURATION=60s -e RPS=500 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 k6/grpc-benchmark.js",
+    "bench:rest:smoke": "node scripts/run-benchmark.js -- k6 run -e DURATION=10s -e RPS=50 -e PRE_ALLOCATED_VUS=5 -e MAX_VUS=20 k6/rest-benchmark.js",
+    "bench:rest:load": "node scripts/run-benchmark.js -- k6 run -e DURATION=60s -e RPS=500 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 k6/rest-benchmark.js",
+    "bench:grpc:stream:smoke": "node scripts/run-benchmark.js -- k6 run -e DURATION=10s -e RPS=20 -e PRE_ALLOCATED_VUS=5 -e MAX_VUS=20 -e STREAM_COUNT=20 k6/grpc-stream-benchmark.js",
+    "bench:grpc:stream:load": "node scripts/run-benchmark.js -- k6 run -e DURATION=60s -e RPS=100 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 -e STREAM_COUNT=20 k6/grpc-stream-benchmark.js",
+    "bench:rest:stream:smoke": "node scripts/run-benchmark.js -- k6 run -e DURATION=10s -e RPS=20 -e PRE_ALLOCATED_VUS=5 -e MAX_VUS=20 -e STREAM_COUNT=20 k6/rest-stream-benchmark.js",
+    "bench:rest:stream:load": "node scripts/run-benchmark.js -- k6 run -e DURATION=60s -e RPS=100 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 -e STREAM_COUNT=20 k6/rest-stream-benchmark.js"
   },
   "keywords": [
     "grpc",

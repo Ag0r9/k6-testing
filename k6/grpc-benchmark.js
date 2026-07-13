@@ -47,6 +47,12 @@ const client = new grpc.Client();
 client.load(null, '../src/quickpizza.proto');
 
 export default () => {
+  // client.connect() is a no-op if this VU is already connected to TARGET,
+  // so calling it every iteration is cheap. We deliberately never call
+  // client.close() here: closing and reconnecting on every iteration would
+  // force a fresh TCP/HTTP2 handshake per request, which under high RPS
+  // load tests causes connection churn and intermittent failures. k6 tears
+  // down the connection automatically when the VU is discarded.
   client.connect(TARGET, { plaintext: true });
 
   const data = {
@@ -62,6 +68,4 @@ export default () => {
   check(response, {
     'status is OK': (r) => r && r.status === grpc.StatusOK,
   });
-
-  client.close();
 };

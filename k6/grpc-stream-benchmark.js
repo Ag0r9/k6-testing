@@ -41,6 +41,8 @@ const client = new grpc.Client();
 client.load(null, '../src/quickpizza.proto');
 
 export default () => {
+  // See grpc-benchmark.js for why we intentionally never call
+  // client.close() here: it would force a fresh handshake every iteration.
   client.connect(TARGET, { plaintext: true });
 
   const data = {
@@ -81,8 +83,6 @@ export default () => {
   stream.end();
 
   // Give the async stream events a chance to be delivered/processed before
-  // this iteration ends and the client connection is closed.
+  // this iteration ends.
   sleep(Math.max(0.05, (SERVER_DELAY_MS * STREAM_COUNT) / 1000 + 0.2));
-
-  client.close();
 };
