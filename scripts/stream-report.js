@@ -9,10 +9,8 @@ const REPORT_DIR = path.join(ROOT, 'reports');
 const TS = new Date().toISOString().replace(/[:.]/g, '-');
 
 const DURATION = process.env.DURATION || '30s';
-const RPS = Number(process.env.RPS || 50);
-const PRE_ALLOCATED_VUS = Number(process.env.PRE_ALLOCATED_VUS || 10);
-const MAX_VUS = Number(process.env.MAX_VUS || 100);
-const RESPONSE_BYTES = Number(process.env.RESPONSE_BYTES || 524288);
+const VUS = Number(process.env.VUS || process.env.MAX_VUS || process.env.PRE_ALLOCATED_VUS || 500);
+const RESPONSE_BYTES = Number(process.env.RESPONSE_BYTES || 262144);
 const SERVER_DELAY_MS = Number(process.env.SERVER_DELAY_MS || 5);
 const STREAM_COUNT = Number(process.env.STREAM_COUNT || 20);
 
@@ -35,11 +33,7 @@ function runK6Stream(label, scriptPath, summaryPath, target) {
     '-e',
     `DURATION=${DURATION}`,
     '-e',
-    `RPS=${RPS}`,
-    '-e',
-    `PRE_ALLOCATED_VUS=${PRE_ALLOCATED_VUS}`,
-    '-e',
-    `MAX_VUS=${MAX_VUS}`,
+    `VUS=${VUS}`,
     '-e',
     `RESPONSE_BYTES=${RESPONSE_BYTES}`,
     '-e',
@@ -68,7 +62,7 @@ function runK6Stream(label, scriptPath, summaryPath, target) {
 }
 
 function metric(summary, name, field, fallback = null) {
-  return summary?.metrics?.[name]?.values?.[field] ?? fallback;
+  return summary?.metrics?.[name]?.[field] ?? fallback;
 }
 
 function pctDiff(base, compare) {
@@ -102,7 +96,7 @@ function buildExtract(summary, kind) {
     iterationsRate: metric(summary, 'iterations', 'rate'),
     latencyP95: metric(summary, latencyMetric, 'p(95)'),
     latencyP99: metric(summary, latencyMetric, 'p(99)'),
-    checksRate: metric(summary, 'checks', 'rate'),
+    checksRate: metric(summary, 'checks', 'value'),
     messagesRate: metric(summary, messagesMetric, 'rate'),
     messagesCount: metric(summary, messagesMetric, 'count'),
     errorRate: errorRateMetric ? metric(summary, errorRateMetric, 'rate') : null,
@@ -123,9 +117,7 @@ function buildMarkdown(grpc, rest, files) {
     '## Parameters',
     '',
     `- DURATION: ${DURATION}`,
-    `- RPS: ${RPS}`,
-    `- PRE_ALLOCATED_VUS: ${PRE_ALLOCATED_VUS}`,
-    `- MAX_VUS: ${MAX_VUS}`,
+    `- VUS: ${VUS}`,
     `- RESPONSE_BYTES: ${RESPONSE_BYTES}`,
     `- SERVER_DELAY_MS: ${SERVER_DELAY_MS}`,
     `- STREAM_COUNT: ${STREAM_COUNT}`,
@@ -134,7 +126,7 @@ function buildMarkdown(grpc, rest, files) {
     '',
     '| Metric | gRPC stream | FastAPI stream | Diff (FastAPI vs gRPC) |',
     '|---|---:|---:|---:|',
-    `| Iterations/s | ${fmtNumber(grpc.iterationsRate)} | ${fmtNumber(rest.iterationsRate)} | ${fmtPercent(throughputDiff)} |`,
+    `| Achieved RPS (iter/s) | ${fmtNumber(grpc.iterationsRate)} | ${fmtNumber(rest.iterationsRate)} | ${fmtPercent(throughputDiff)} |`,
     `| Latency p95 (ms) | ${fmtNumber(grpc.latencyP95)} | ${fmtNumber(rest.latencyP95)} | ${fmtPercent(latencyP95Diff)} |`,
     `| Latency p99 (ms) | ${fmtNumber(grpc.latencyP99)} | ${fmtNumber(rest.latencyP99)} | ${fmtPercent(latencyP99Diff)} |`,
     `| Checks success rate | ${fmtPercent((grpc.checksRate ?? 0) * 100)} | ${fmtPercent((rest.checksRate ?? 0) * 100)} | n/a |`,

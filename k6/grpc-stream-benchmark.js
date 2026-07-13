@@ -11,9 +11,7 @@ import { Trend, Counter } from 'k6/metrics';
 
 const TARGET = __ENV.TARGET || '127.0.0.1:50051';
 const DURATION = __ENV.DURATION || '10s';
-const RPS = Number(__ENV.RPS || 20);
-const PRE_ALLOCATED_VUS = Number(__ENV.PRE_ALLOCATED_VUS || 5);
-const MAX_VUS = Number(__ENV.MAX_VUS || 20);
+const VUS = Number(__ENV.VUS || __ENV.MAX_VUS || __ENV.PRE_ALLOCATED_VUS || 20);
 const RESPONSE_BYTES = Number(__ENV.RESPONSE_BYTES || 256);
 const SERVER_DELAY_MS = Number(__ENV.SERVER_DELAY_MS || 0);
 const STREAM_COUNT = Number(__ENV.STREAM_COUNT || 20);
@@ -24,12 +22,9 @@ const messagesReceived = new Counter('grpc_stream_messages_received');
 export const options = {
   scenarios: {
     grpc_stream: {
-      executor: 'constant-arrival-rate',
-      rate: RPS,
-      timeUnit: '1s',
+      executor: 'constant-vus',
+      vus: VUS,
       duration: DURATION,
-      preAllocatedVUs: PRE_ALLOCATED_VUS,
-      maxVUs: MAX_VUS,
     },
   },
   thresholds: {

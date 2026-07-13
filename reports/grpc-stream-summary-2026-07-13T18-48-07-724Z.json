@@ -1,0 +1,89 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "received all messages": {
+                    "name": "received all messages",
+                    "path": "::received all messages",
+                    "id": "afdeb8a8e23cc7fdb9cd31591705f6c6",
+                    "passes": 9474,
+                    "fails": 0
+                }
+            }
+    },
+    "metrics": {
+        "grpc_streams_msgs_received": {
+            "count": 189480,
+            "rate": 6046.536136236006
+        },
+        "vus": {
+            "max": 500,
+            "value": 232,
+            "min": 232
+        },
+        "vus_max": {
+            "value": 500,
+            "min": 500,
+            "max": 500
+        },
+        "checks": {
+            "passes": 9474,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "grpc_streams": {
+            "count": 9474,
+            "rate": 302.32680681180034
+        },
+        "grpc_stream_messages_received": {
+            "count": 189480,
+            "rate": 6046.536136236006
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 9474,
+            "rate": 302.32680681180034
+        },
+        "iterations": {
+            "count": 9474,
+            "rate": 302.32680681180034
+        },
+        "grpc_req_duration": {
+            "min": 316.82632,
+            "med": 1626.24332,
+            "max": 1938.968825,
+            "p(90)": 1786.3152472,
+            "p(95)": 1829.57031565,
+            "avg": 1616.743671922843
+        },
+        "grpc_stream_total_duration": {
+            "p(95)": 1830,
+            "avg": 1616.909014143973,
+            "min": 317,
+            "med": 1626,
+            "max": 1939,
+            "p(90)": 1787
+        },
+        "data_sent": {
+            "count": 7734410,
+            "rate": 246814.3844071413
+        },
+        "data_received": {
+            "count": 25021303,
+            "rate": 798460.0631476167
+        },
+        "iteration_duration": {
+            "med": 1628.408754,
+            "max": 1943.386052,
+            "p(90)": 1790.2387084,
+            "p(95)": 1833.7187987,
+            "avg": 1624.0222844402517,
+            "min": 363.769446
+        }
+    }
+}
