@@ -1,0 +1,36 @@
+syntax = "proto3";
+package benchmark;
+
+option go_package = "pkg/grpc/quickpizza";
+
+// Simple benchmark service exposing an equivalent unary and streaming
+// RPC to what is available over REST, so gRPC and REST performance
+// can be compared under identical conditions.
+service Benchmark {
+  // Unary RPC - single request, single response.
+  rpc Ping(PingRequest) returns (PingResponse) {}
+
+  // Server-streaming RPC - single request, multiple responses streamed
+  // back to the client. Used to compare gRPC streaming vs REST chunked
+  // responses.
+  rpc PingStream(PingRequest) returns (stream PingResponse) {}
+}
+
+message PingRequest {
+  // Arbitrary name/id echoed back in the response.
+  string name = 1;
+  // Desired size (in bytes) of the payload returned by the server.
+  int32 response_bytes = 2;
+  // Artificial delay (ms) the server should wait before responding
+  // (or before each streamed message).
+  int32 server_delay_ms = 3;
+  // Number of messages to send back when using the streaming RPC.
+  int32 stream_count = 4;
+}
+
+message PingResponse {
+  string name = 1;
+  string payload = 2;
+  int64 server_time_ms = 3;
+  int32 seq = 4;
+}
