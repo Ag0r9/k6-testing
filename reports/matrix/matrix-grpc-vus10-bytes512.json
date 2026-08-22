@@ -1,0 +1,89 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "received all messages": {
+                    "passes": 16179,
+                    "fails": 0,
+                    "name": "received all messages",
+                    "path": "::received all messages",
+                    "id": "afdeb8a8e23cc7fdb9cd31591705f6c6"
+                }
+            }
+    },
+    "metrics": {
+        "data_received": {
+            "count": 95763637,
+            "rate": 6381413.148453016
+        },
+        "grpc_streams_msgs_received": {
+            "count": 161790,
+            "rate": 10781.219945606425
+        },
+        "grpc_stream_messages_received": {
+            "count": 161790,
+            "rate": 10781.219945606425
+        },
+        "iterations": {
+            "rate": 1078.1219945606424,
+            "count": 16179
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 16179,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "grpc_streams": {
+            "count": 16179,
+            "rate": 1078.1219945606424
+        },
+        "grpc_req_duration": {
+            "avg": 8.293210304592371,
+            "min": 3.516879,
+            "med": 8.120355,
+            "max": 87.687893,
+            "p(90)": 8.9863434,
+            "p(95)": 9.676743399999998
+        },
+        "data_sent": {
+            "count": 8278000,
+            "rate": 551622.094750788
+        },
+        "iteration_duration": {
+            "min": 4.467486,
+            "med": 8.768122,
+            "max": 89.450627,
+            "p(90)": 9.7277668,
+            "p(95)": 10.805225499999997,
+            "avg": 9.26858326009021
+        },
+        "vus": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "grpc_streams_msgs_sent": {
+            "rate": 1078.1219945606424,
+            "count": 16179
+        },
+        "grpc_stream_total_duration": {
+            "avg": 8.343284504604734,
+            "min": 3,
+            "med": 8,
+            "max": 88,
+            "p(90)": 9,
+            "p(95)": 10
+        }
+    }
+}

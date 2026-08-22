@@ -24,7 +24,8 @@
     "docker:grpc": "docker compose run --rm grpc",
     "docker:rest": "docker compose run --rm rest",
     "docker:grpc:stream": "docker compose run --rm grpc-stream",
-    "docker:rest:stream": "docker compose run --rm rest-stream"
+    "docker:rest:stream": "docker compose run --rm rest-stream",
+    "bench:matrix": "node scripts/rps-matrix.js"
   },
   "keywords": [
     "grpc",

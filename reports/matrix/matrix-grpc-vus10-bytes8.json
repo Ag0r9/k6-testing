@@ -1,0 +1,89 @@
+{
+    "metrics": {
+        "data_sent": {
+            "count": 8357521,
+            "rate": 619013.0631364636
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 16380,
+            "rate": 1213.2107085552373
+        },
+        "grpc_stream_total_duration": {
+            "p(90)": 9,
+            "p(95)": 10,
+            "avg": 7.223748473748474,
+            "min": -849,
+            "med": 8,
+            "max": 37
+        },
+        "grpc_streams": {
+            "count": 16380,
+            "rate": 1213.2107085552373
+        },
+        "grpc_stream_messages_received": {
+            "count": 163800,
+            "rate": 12132.107085552372
+        },
+        "data_received": {
+            "count": 14231784,
+            "rate": 1054099.679526562
+        },
+        "iterations": {
+            "count": 16380,
+            "rate": 1213.2107085552373
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "grpc_req_duration": {
+            "med": 8.0565395,
+            "max": 36.812169,
+            "p(90)": 9.216881500000001,
+            "p(95)": 9.8156897,
+            "avg": 8.116186315811937,
+            "min": 1.313008
+        },
+        "iteration_duration": {
+            "avg": 9.172519920268583,
+            "min": 1.743921,
+            "med": 8.724007499999999,
+            "max": 96.750088,
+            "p(90)": 10.0260254,
+            "p(95)": 10.61045205
+        },
+        "vus": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "checks": {
+            "passes": 16380,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "grpc_streams_msgs_received": {
+            "count": 163800,
+            "rate": 12132.107085552372
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "received all messages": {
+                    "passes": 16380,
+                    "fails": 0,
+                    "name": "received all messages",
+                    "path": "::received all messages",
+                    "id": "afdeb8a8e23cc7fdb9cd31591705f6c6"
+                }
+            }
+    }
+}

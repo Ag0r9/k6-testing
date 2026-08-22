@@ -1,0 +1,362 @@
+﻿[
+    {
+        "Tool":  "grpc",
+        "Vus":  10,
+        "Bytes":  8,
+        "Rps":  1213.2107085552373,
+        "LatencyP95":  10,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10,
+        "Bytes":  512,
+        "Rps":  1078.1219945606424,
+        "LatencyP95":  10,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10,
+        "Bytes":  16384,
+        "Rps":  915.0411082451138,
+        "LatencyP95":  13,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10,
+        "Bytes":  65536,
+        "Rps":  730.7228239615297,
+        "LatencyP95":  25,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10,
+        "Bytes":  262144,
+        "Rps":  344.56262749960547,
+        "LatencyP95":  41,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  100,
+        "Bytes":  8,
+        "Rps":  1277.5970910347298,
+        "LatencyP95":  93,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  100,
+        "Bytes":  512,
+        "Rps":  1109.9444445743381,
+        "LatencyP95":  103,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  100,
+        "Bytes":  16384,
+        "Rps":  1003.1941259878046,
+        "LatencyP95":  126,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  100,
+        "Bytes":  65536,
+        "Rps":  687.1168943856374,
+        "LatencyP95":  200,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  100,
+        "Bytes":  262144,
+        "Rps":  346.75234608361814,
+        "LatencyP95":  372,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  1000,
+        "Bytes":  8,
+        "Rps":  1205.0820821309476,
+        "LatencyP95":  952,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  1000,
+        "Bytes":  512,
+        "Rps":  1130.751184306051,
+        "LatencyP95":  916,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  1000,
+        "Bytes":  16384,
+        "Rps":  1034.6072907244927,
+        "LatencyP95":  1063.0499999999993,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  1000,
+        "Bytes":  65536,
+        "Rps":  717.0566423508998,
+        "LatencyP95":  1471,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  1000,
+        "Bytes":  262144,
+        "Rps":  339.18236263852134,
+        "LatencyP95":  2988,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10000,
+        "Bytes":  8,
+        "Rps":  2778.43247760581,
+        "LatencyP95":  6345.799999999996,
+        "ErrorRate":  0.8161110914307981,
+        "Ok":  false
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10000,
+        "Bytes":  512,
+        "Rps":  2714.801479417836,
+        "LatencyP95":  6681.399999999994,
+        "ErrorRate":  0.80451340914727035,
+        "Ok":  false
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10000,
+        "Bytes":  16384,
+        "Rps":  2739.836138184149,
+        "LatencyP95":  6716,
+        "ErrorRate":  0.8187196655684274,
+        "Ok":  false
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10000,
+        "Bytes":  65536,
+        "Rps":  2561.0308547790546,
+        "LatencyP95":  9306,
+        "ErrorRate":  0.81660053847243871,
+        "Ok":  false
+    },
+    {
+        "Tool":  "grpc",
+        "Vus":  10000,
+        "Bytes":  262144,
+        "Rps":  1634.2652151722687,
+        "LatencyP95":  15973.399999999994,
+        "ErrorRate":  0.8177985616608212,
+        "Ok":  false
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10,
+        "Bytes":  8,
+        "Rps":  1442.8595585799223,
+        "LatencyP95":  8,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10,
+        "Bytes":  512,
+        "Rps":  1239.782031132183,
+        "LatencyP95":  9,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10,
+        "Bytes":  16384,
+        "Rps":  862.5823367261362,
+        "LatencyP95":  12,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10,
+        "Bytes":  65536,
+        "Rps":  542.853254107974,
+        "LatencyP95":  20,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10,
+        "Bytes":  262144,
+        "Rps":  215.4385659307531,
+        "LatencyP95":  49,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  100,
+        "Bytes":  8,
+        "Rps":  1365.7305667632138,
+        "LatencyP95":  92,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  100,
+        "Bytes":  512,
+        "Rps":  1222.9906688124195,
+        "LatencyP95":  105,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  100,
+        "Bytes":  16384,
+        "Rps":  850.5955572737147,
+        "LatencyP95":  138,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  100,
+        "Bytes":  65536,
+        "Rps":  538.681993155375,
+        "LatencyP95":  207,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  100,
+        "Bytes":  262144,
+        "Rps":  212.70227150450233,
+        "LatencyP95":  489,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  1000,
+        "Bytes":  8,
+        "Rps":  1247.9858754714573,
+        "LatencyP95":  856,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  1000,
+        "Bytes":  512,
+        "Rps":  1065.0960091177662,
+        "LatencyP95":  966,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  1000,
+        "Bytes":  16384,
+        "Rps":  794.71595423799,
+        "LatencyP95":  1284,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  1000,
+        "Bytes":  65536,
+        "Rps":  507.61171485478934,
+        "LatencyP95":  2059,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  1000,
+        "Bytes":  262144,
+        "Rps":  197.69527561936837,
+        "LatencyP95":  5682,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10000,
+        "Bytes":  8,
+        "Rps":  907.8407519919525,
+        "LatencyP95":  14377,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10000,
+        "Bytes":  512,
+        "Rps":  844.4354114952732,
+        "LatencyP95":  18119.4,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10000,
+        "Bytes":  16384,
+        "Rps":  647.9465375443257,
+        "LatencyP95":  16135.599999999999,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10000,
+        "Bytes":  65536,
+        "Rps":  436.8433548516798,
+        "LatencyP95":  30673.1,
+        "ErrorRate":  0,
+        "Ok":  true
+    },
+    {
+        "Tool":  "rest",
+        "Vus":  10000,
+        "Bytes":  262144,
+        "Rps":  null,
+        "LatencyP95":  null,
+        "ErrorRate":  null,
+        "Ok":  false
+    }
+]

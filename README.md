@@ -83,6 +83,54 @@ To save a run's summary, add `--summary-export`, e.g.:
 RPS=200 docker compose run --rm grpc run --summary-export=reports/grpc-run.json k6/grpc-benchmark.js
 ```
 
+> **PowerShell users:** `VAR=value command` (bash-style inline env vars) does
+> not work in PowerShell. Either use `docker compose run --rm -e VAR=value <service>`,
+> or set `$env:VAR=value` before the command.
+
+## RPS matrix report (one command)
+
+If you don't want to pick an RPS/VUS by hand and instead want to see how
+**achieved RPS** (k6's `iterations` rate) scales across a grid of
+`RESPONSE_BYTES` x concurrency (`VUS`) for both gRPC streaming (`grpcio`)
+and REST streaming (`FastAPI`/asyncio), use the matrix runner. It only
+needs Docker Desktop - no local Node/k6/Python required.
+
+```powershell
+powershell -File scripts/rps-matrix.ps1
+```
+
+By default it sweeps `RESPONSE_BYTES` in `8, 512, 16384, 65536, 262144`
+and `VUS` in `10, 100, 1000, 10000` (2 tools x 5 byte sizes x 4 VUS levels
+= 40 k6 runs), builds/starts the server, runs every combination, then
+writes to `reports/matrix/`:
+
+- `matrix-results-<timestamp>.csv` / `.json` - raw RPS, p95 latency and
+  error rate for every combination
+- `matrix-report-<timestamp>.html` - a self-contained report (uses
+  Chart.js from a CDN) with one grouped bar chart per VUS level, x-axis =
+  `RESPONSE_BYTES`, series = grpcio vs FastAPI, y-axis = RPS. Open it
+  directly in a browser.
+
+Useful overrides:
+
+```powershell
+# Quick smoke test with a small grid and short duration first:
+powershell -File scripts/rps-matrix.ps1 -ResponseBytesList "8,512" -VusList "10,100" -Duration 5s
+
+# Keep the server container running afterwards instead of `docker compose down`:
+powershell -File scripts/rps-matrix.ps1 -KeepServer
+```
+
+Parameters: `-ResponseBytesList`, `-VusList` (comma-separated), `-Duration`
+(k6 duration per run, default `15s`), `-StreamCount` (messages per
+run, default `10`), `-ServerDelayMs`, `-KeepServer` (switch).
+
+> VUS=10000 spins up 10000 concurrent streams/requests in a single k6 run.
+> Make sure Docker Desktop has enough CPU/memory allocated (Settings >
+> Resources) before running the full default matrix, and try a smaller
+> grid first to validate everything works end to end.
+
+
 (`./reports` on the host is mounted into the k6 container at
 `/scripts/reports`, so the file appears in your local `reports/` folder.)
 
@@ -236,6 +284,7 @@ k6/
   rest-stream-benchmark.js   REST "streaming" (NDJSON) benchmark
 scripts/
   stream-report.js           runs stream benchmarks and generates final report
+  rps-matrix.ps1              RESPONSE_BYTES x VUS matrix sweep (Docker) + HTML/Chart.js report
 Dockerfile                   builds the combined server image for Docker Desktop
 docker-compose.yml            server + k6 (grpc/rest/grpc-stream/rest-stream) services
 ```

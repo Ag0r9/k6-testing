@@ -1,0 +1,149 @@
+{
+    "metrics": {
+        "http_req_duration": {
+            "min": 104.094682,
+            "med": 1233.382847,
+            "max": 1299.521782,
+            "p(90)": 1275.864432,
+            "p(95)": 1281.7736989999999,
+            "avg": 1195.2880042271404
+        },
+        "http_req_sending": {
+            "min": 0.003882,
+            "med": 0.006297,
+            "max": 4.626957,
+            "p(90)": 0.028544,
+            "p(95)": 0.173863,
+            "avg": 0.04452545513967815
+        },
+        "checks": {
+            "passes": 25702,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_receiving": {
+            "min": 0.212216,
+            "med": 0.834865,
+            "max": 22.169862,
+            "p(90)": 0.875421,
+            "p(95)": 0.892496,
+            "avg": 0.8767020744689168
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "iteration_duration": {
+            "p(95)": 1283.3360235,
+            "avg": 1209.9630469384465,
+            "min": 260.167388,
+            "med": 1233.735066,
+            "max": 1485.706835,
+            "p(90)": 1277.82834
+        },
+        "rest_stream_messages_received": {
+            "count": 128510,
+            "rate": 7947.1595423799
+        },
+        "http_req_waiting": {
+            "min": 102.761325,
+            "med": 1232.552106,
+            "max": 1298.685677,
+            "p(90)": 1275.009694,
+            "p(95)": 1280.9134250000002,
+            "avg": 1194.3667766975323
+        },
+        "vus_max": {
+            "value": 1000,
+            "min": 1000,
+            "max": 1000
+        },
+        "rest_stream_total_duration": {
+            "p(90)": 1278,
+            "p(95)": 1284,
+            "avg": 1209.871916582367,
+            "min": 260,
+            "med": 1234,
+            "max": 1485
+        },
+        "data_sent": {
+            "rate": 171749.24286841793,
+            "count": 2777281
+        },
+        "http_reqs": {
+            "count": 12851,
+            "rate": 794.71595423799
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 1195.2880042271404,
+            "min": 104.094682,
+            "med": 1233.382847,
+            "max": 1299.521782,
+            "p(90)": 1275.864432,
+            "p(95)": 1281.7736989999999
+        },
+        "data_received": {
+            "count": 2119183103,
+            "rate": 131051950.96923737
+        },
+        "http_req_blocked": {
+            "max": 242.361248,
+            "p(90)": 0.002487,
+            "p(95)": 233.1411215,
+            "avg": 14.52898150610844,
+            "min": 0.000886,
+            "med": 0.001456
+        },
+        "http_req_failed": {
+            "fails": 12851,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "iterations": {
+            "count": 12851,
+            "rate": 794.71595423799
+        },
+        "vus": {
+            "max": 1000,
+            "value": 223,
+            "min": 223
+        },
+        "http_req_connecting": {
+            "avg": 4.106571829585246,
+            "min": 0,
+            "med": 0,
+            "max": 232.417845,
+            "p(90)": 0,
+            "p(95)": 3.460954
+        }
+    },
+    "root_group": {
+        "checks": {
+            "status is 200": {
+                "name": "status is 200",
+                "path": "::status is 200",
+                "id": "6210a8cd14cd70477eba5c5e4cb3fb5f",
+                "passes": 12851,
+                "fails": 0
+            },
+            "received all messages": {
+                "name": "received all messages",
+                "path": "::received all messages",
+                "id": "afdeb8a8e23cc7fdb9cd31591705f6c6",
+                "passes": 12851,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}

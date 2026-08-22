@@ -1,0 +1,89 @@
+{
+    "metrics": {
+        "vus": {
+            "value": 9064,
+            "min": 0,
+            "max": 10000
+        },
+        "vus_max": {
+            "value": 10000,
+            "min": 5564,
+            "max": 10000
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 26895,
+            "rate": 1732.3380893267226
+        },
+        "grpc_stream_messages_received": {
+            "count": 55180,
+            "rate": 3554.207688010729
+        },
+        "data_sent": {
+            "count": 6164719,
+            "rate": 397076.68836944207
+        },
+        "grpc_req_duration": {
+            "p(90)": 3568.826325,
+            "p(95)": 5074.139646,
+            "avg": 891.7704100440684,
+            "min": 0.483952,
+            "med": 291.991102,
+            "max": 7054.667011
+        },
+        "iteration_duration": {
+            "avg": 2102.2790430696136,
+            "min": 15.190294,
+            "med": 1449.1835305,
+            "max": 11511.721332,
+            "p(90)": 5879.6775429,
+            "p(95)": 6843.0652696000025
+        },
+        "iterations": {
+            "count": 42148,
+            "rate": 2714.801479417836
+        },
+        "grpc_streams": {
+            "count": 28231,
+            "rate": 1818.3913961622125
+        },
+        "grpc_streams_msgs_received": {
+            "count": 55210,
+            "rate": 3556.1400227450586
+        },
+        "data_received": {
+            "count": 36177869,
+            "rate": 2330258.42942452
+        },
+        "checks": {
+            "fails": 22709,
+            "passes": 5518,
+            "thresholds": {
+                "rate>0.99": true
+            },
+            "value": 0.19548659085272965
+        },
+        "grpc_stream_total_duration": {
+            "max": 10654,
+            "p(90)": 5888.4000000000015,
+            "p(95)": 6681.399999999994,
+            "avg": 2282.400821908102,
+            "min": 1,
+            "med": 1352
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "received all messages": {
+                    "fails": 22709,
+                    "name": "received all messages",
+                    "path": "::received all messages",
+                    "id": "afdeb8a8e23cc7fdb9cd31591705f6c6",
+                    "passes": 5518
+                }
+            }
+    }
+}

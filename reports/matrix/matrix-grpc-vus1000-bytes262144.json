@@ -1,0 +1,89 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "received all messages": {
+                    "path": "::received all messages",
+                    "id": "afdeb8a8e23cc7fdb9cd31591705f6c6",
+                    "passes": 6026,
+                    "fails": 0,
+                    "name": "received all messages"
+                }
+            }
+    },
+    "metrics": {
+        "grpc_streams": {
+            "count": 6027,
+            "rate": 339.18236263852134
+        },
+        "grpc_streams_msgs_received": {
+            "count": 60270,
+            "rate": 3391.8236263852136
+        },
+        "iteration_duration": {
+            "med": 2889.735356,
+            "max": 3343.285444,
+            "p(90)": 2970.6015608000002,
+            "p(95)": 2998.284634,
+            "avg": 2715.574842265637,
+            "min": 367.18809
+        },
+        "iterations": {
+            "count": 6027,
+            "rate": 339.18236263852134
+        },
+        "checks": {
+            "passes": 6026,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "grpc_req_duration": {
+            "max": 3186.139147,
+            "p(90)": 2964.4100342,
+            "p(95)": 2988.0233716000002,
+            "avg": 2676.7456162468925,
+            "min": 121.707873,
+            "med": 2884.629575
+        },
+        "grpc_stream_total_duration": {
+            "avg": 2677.3250912711583,
+            "min": 122,
+            "med": 2885,
+            "max": 3186,
+            "p(90)": 2964,
+            "p(95)": 2988
+        },
+        "vus": {
+            "value": 364,
+            "min": 364,
+            "max": 1000
+        },
+        "vus_max": {
+            "value": 1000,
+            "min": 1000,
+            "max": 1000
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 6027,
+            "rate": 339.18236263852134
+        },
+        "grpc_stream_messages_received": {
+            "count": 60260,
+            "rate": 3391.2608549190804
+        },
+        "data_sent": {
+            "count": 7979845,
+            "rate": 449082.90701662377
+        },
+        "data_received": {
+            "count": 15813758856,
+            "rate": 889953225.646909
+        }
+    }
+}

@@ -1,0 +1,149 @@
+{
+    "metrics": {
+        "http_req_connecting": {
+            "max": 7415.622865,
+            "p(90)": 1027.3598132,
+            "p(95)": 1051.7991914,
+            "avg": 229.96431928782167,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_receiving": {
+            "p(90)": 0.5839605999999999,
+            "p(95)": 0.5963192,
+            "avg": 0.550682571356113,
+            "min": 0.016285,
+            "med": 0.516099,
+            "max": 26.769469
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 21687,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 2.1375123916170966,
+            "min": 0.004168,
+            "med": 0.007157,
+            "max": 94.708956,
+            "p(90)": 7.417005400000008,
+            "p(95)": 9.690729000000001
+        },
+        "http_req_blocked": {
+            "med": 0.001678,
+            "max": 7640.889463,
+            "p(90)": 1027.6157176000002,
+            "p(95)": 1051.9191232,
+            "avg": 325.228353203897,
+            "min": 0.000953
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 9207.219866180078,
+            "min": 506.857419,
+            "med": 9662.591365,
+            "max": 24136.442641,
+            "p(90)": 16308.698375400003,
+            "p(95)": 17069.006185500002
+        },
+        "rest_stream_messages_received": {
+            "count": 216870,
+            "rate": 8444.354114952732
+        },
+        "data_sent": {
+            "count": 4659767,
+            "rate": 181439.21538788654
+        },
+        "vus": {
+            "value": 220,
+            "min": 220,
+            "max": 10000
+        },
+        "http_req_waiting": {
+            "med": 9659.918821,
+            "max": 24134.029253,
+            "p(90)": 16306.365212800001,
+            "p(95)": 17066.363314500002,
+            "avg": 9204.531671217112,
+            "min": 502.768067
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "checks": {
+            "passes": 43374,
+            "fails": 0,
+            "value": 1
+        },
+        "vus_max": {
+            "max": 10000,
+            "value": 10000,
+            "min": 10000
+        },
+        "data_received": {
+            "count": 134061341,
+            "rate": 5220000.168439303
+        },
+        "iterations": {
+            "count": 21687,
+            "rate": 844.4354114952732
+        },
+        "http_req_duration": {
+            "avg": 9207.219866180078,
+            "min": 506.857419,
+            "med": 9662.591365,
+            "max": 24136.442641,
+            "p(90)": 16308.698375400003,
+            "p(95)": 17069.006185500002
+        },
+        "iteration_duration": {
+            "min": 861.939189,
+            "med": 9758.426131,
+            "max": 25761.964557,
+            "p(90)": 17474.266685399998,
+            "p(95)": 18246.6307953,
+            "avg": 9592.03959241685
+        },
+        "rest_stream_total_duration": {
+            "avg": 9532.860607737353,
+            "min": 862,
+            "med": 9753,
+            "max": 25635,
+            "p(90)": 17346.4,
+            "p(95)": 18119.4
+        },
+        "http_reqs": {
+            "count": 21687,
+            "rate": 844.4354114952732
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "status is 200": {
+                    "name": "status is 200",
+                    "path": "::status is 200",
+                    "id": "6210a8cd14cd70477eba5c5e4cb3fb5f",
+                    "passes": 21687,
+                    "fails": 0
+                },
+                "received all messages": {
+                    "id": "afdeb8a8e23cc7fdb9cd31591705f6c6",
+                    "passes": 21687,
+                    "fails": 0,
+                    "name": "received all messages",
+                    "path": "::received all messages"
+                }
+            }
+    }
+}

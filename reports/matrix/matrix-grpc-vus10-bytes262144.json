@@ -1,0 +1,89 @@
+{
+    "metrics": {
+        "grpc_stream_messages_received": {
+            "count": 51760,
+            "rate": 3445.6262749960547
+        },
+        "data_received": {
+            "count": 13581309751,
+            "rate": 904098101.3698941
+        },
+        "grpc_streams": {
+            "count": 5176,
+            "rate": 344.56262749960547
+        },
+        "iterations": {
+            "count": 5176,
+            "rate": 344.56262749960547
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 5176,
+            "rate": 344.56262749960547
+        },
+        "grpc_streams_msgs_received": {
+            "count": 51760,
+            "rate": 3445.6262749960547
+        },
+        "grpc_req_duration": {
+            "avg": 27.60251814026269,
+            "min": 15.529551,
+            "med": 25.93664,
+            "max": 141.750251,
+            "p(90)": 37.003516,
+            "p(95)": 40.684485
+        },
+        "data_sent": {
+            "rate": 489295.1739553729,
+            "count": 7350164
+        },
+        "iteration_duration": {
+            "min": 16.170769,
+            "med": 27.227091,
+            "max": 142.759214,
+            "p(90)": 38.5181655,
+            "p(95)": 42.4013305,
+            "avg": 28.98894953921946
+        },
+        "vus": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 5176,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "grpc_stream_total_duration": {
+            "p(90)": 37,
+            "p(95)": 41,
+            "avg": 27.69339258114374,
+            "min": 15,
+            "med": 26,
+            "max": 142
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "received all messages": {
+                    "id": "afdeb8a8e23cc7fdb9cd31591705f6c6",
+                    "passes": 5176,
+                    "fails": 0,
+                    "name": "received all messages",
+                    "path": "::received all messages"
+                }
+            }
+    }
+}

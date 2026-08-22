@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>gRPC vs REST streaming RPS matrix</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    .chart-block { max-width: 800px; margin-bottom: 3rem; }
+    h1 { margin-bottom: 0.2rem; }
+    p.meta { color: #555; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <h1>gRPC (grpcio) vs REST (FastAPI) streaming &mdash; RPS matrix</h1>
+  <p class="meta">Generated: 2026-08-22T13:55:01.5199453+02:00 | DURATION=15s | STREAM_COUNT=10 | SERVER_DELAY_MS=0</p>
+  <div class="chart-block"><canvas id="chart-0" height="110"></canvas></div>
+  <div class="chart-block"><canvas id="chart-1" height="110"></canvas></div>
+  <div class="chart-block"><canvas id="chart-2" height="110"></canvas></div>
+  <div class="chart-block"><canvas id="chart-3" height="110"></canvas></div>
+  <script>
+        new Chart(document.getElementById('chart-0'), {
+      type: 'bar',
+      data: {
+        labels: ["8 b","512 b","16384 b","65536 b","262144 b"],
+        datasets: [
+          { label: 'grpcio', backgroundColor: '#4285F4', data: [1213.21,1078.12,915.04,730.72,344.56] },
+          { label: 'FastAPI', backgroundColor: '#EA4335', data: [1442.86,1239.78,862.58,542.85,215.44] },
+        ],
+      },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'RPS (grpcio vs FastAPI) @ VUS=10' } },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'RPS' } },
+          x: { title: { display: true, text: 'bytes' } },
+        },
+      },
+    });
+    new Chart(document.getElementById('chart-1'), {
+      type: 'bar',
+      data: {
+        labels: ["8 b","512 b","16384 b","65536 b","262144 b"],
+        datasets: [
+          { label: 'grpcio', backgroundColor: '#4285F4', data: [1277.6,1109.94,1003.19,687.12,346.75] },
+          { label: 'FastAPI', backgroundColor: '#EA4335', data: [1365.73,1222.99,850.6,538.68,212.7] },
+        ],
+      },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'RPS (grpcio vs FastAPI) @ VUS=100' } },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'RPS' } },
+          x: { title: { display: true, text: 'bytes' } },
+        },
+      },
+    });
+    new Chart(document.getElementById('chart-2'), {
+      type: 'bar',
+      data: {
+        labels: ["8 b","512 b","16384 b","65536 b","262144 b"],
+        datasets: [
+          { label: 'grpcio', backgroundColor: '#4285F4', data: [1205.08,1130.75,1034.61,717.06,339.18] },
+          { label: 'FastAPI', backgroundColor: '#EA4335', data: [1247.99,1065.1,794.72,507.61,197.7] },
+        ],
+      },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'RPS (grpcio vs FastAPI) @ VUS=1000' } },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'RPS' } },
+          x: { title: { display: true, text: 'bytes' } },
+        },
+      },
+    });
+    new Chart(document.getElementById('chart-3'), {
+      type: 'bar',
+      data: {
+        labels: ["8 b","512 b","16384 b","65536 b","262144 b"],
+        datasets: [
+          { label: 'grpcio', backgroundColor: '#4285F4', data: [2778.43,2714.8,2739.84,2561.03,1634.27] },
+          { label: 'FastAPI', backgroundColor: '#EA4335', data: [907.84,844.44,647.95,436.84,null] },
+        ],
+      },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'RPS (grpcio vs FastAPI) @ VUS=10000' } },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'RPS' } },
+          x: { title: { display: true, text: 'bytes' } },
+        },
+      },
+    });
+  </script>
+</body>
+</html>
