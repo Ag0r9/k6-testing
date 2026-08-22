@@ -1,0 +1,10 @@
+node_modules
+.venv
+.git
+reports
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+__pycache__
+*.pyc

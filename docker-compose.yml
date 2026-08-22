@@ -1,0 +1,114 @@
+# Docker Desktop setup for gRPC vs REST k6 benchmarking.
+#
+# 1) Start the benchmark server (builds the image on first run):
+#      docker compose up -d --build server
+#
+# 2) Run whichever benchmark you want against it, overriding variables as
+#    needed. Each `docker compose run` is a one-off container that exits
+#    when the k6 run finishes:
+#
+#      RPS=200 VUS=50 RESPONSE_BYTES=1024 docker compose run --rm grpc
+#      RPS=200 VUS=50 RESPONSE_BYTES=1024 docker compose run --rm rest
+#      VUS=50  RESPONSE_BYTES=1024 STREAM_COUNT=30 docker compose run --rm grpc-stream
+#      VUS=50  RESPONSE_BYTES=1024 STREAM_COUNT=30 docker compose run --rm rest-stream
+#
+# 3) Stop the server when done:
+#      docker compose down
+#
+# Variables you can override on the command line (all optional, defaults
+# shown below): DURATION, RPS, VUS, PRE_ALLOCATED_VUS, MAX_VUS,
+# RESPONSE_BYTES, SERVER_DELAY_MS, STREAM_COUNT.
+
+services:
+  server:
+    build: .
+    ports:
+      - "3000:3000"
+      - "50051:50051"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # --- Unary (non-streaming) ---
+
+  grpc:
+    image: grafana/k6:latest
+    depends_on:
+      server:
+        condition: service_healthy
+    volumes:
+      - ./k6:/scripts/k6
+      - ./src:/scripts/src
+      - ./reports:/scripts/reports
+    working_dir: /scripts
+    environment:
+      TARGET: server:50051
+      DURATION: ${DURATION:-30s}
+      RPS: ${RPS:-50}
+      PRE_ALLOCATED_VUS: ${PRE_ALLOCATED_VUS:-5}
+      MAX_VUS: ${MAX_VUS:-50}
+      RESPONSE_BYTES: ${RESPONSE_BYTES:-256}
+      SERVER_DELAY_MS: ${SERVER_DELAY_MS:-0}
+    command: run k6/grpc-benchmark.js
+
+  rest:
+    image: grafana/k6:latest
+    depends_on:
+      server:
+        condition: service_healthy
+    volumes:
+      - ./k6:/scripts/k6
+      - ./src:/scripts/src
+      - ./reports:/scripts/reports
+    working_dir: /scripts
+    environment:
+      TARGET: http://server:3000/ping
+      DURATION: ${DURATION:-30s}
+      RPS: ${RPS:-50}
+      PRE_ALLOCATED_VUS: ${PRE_ALLOCATED_VUS:-5}
+      MAX_VUS: ${MAX_VUS:-50}
+      RESPONSE_BYTES: ${RESPONSE_BYTES:-256}
+      SERVER_DELAY_MS: ${SERVER_DELAY_MS:-0}
+    command: run k6/rest-benchmark.js
+
+  # --- Streaming ---
+
+  grpc-stream:
+    image: grafana/k6:latest
+    depends_on:
+      server:
+        condition: service_healthy
+    volumes:
+      - ./k6:/scripts/k6
+      - ./src:/scripts/src
+      - ./reports:/scripts/reports
+    working_dir: /scripts
+    environment:
+      TARGET: server:50051
+      DURATION: ${DURATION:-30s}
+      VUS: ${VUS:-20}
+      RESPONSE_BYTES: ${RESPONSE_BYTES:-256}
+      SERVER_DELAY_MS: ${SERVER_DELAY_MS:-0}
+      STREAM_COUNT: ${STREAM_COUNT:-20}
+    command: run k6/grpc-stream-benchmark.js
+
+  rest-stream:
+    image: grafana/k6:latest
+    depends_on:
+      server:
+        condition: service_healthy
+    volumes:
+      - ./k6:/scripts/k6
+      - ./src:/scripts/src
+      - ./reports:/scripts/reports
+    working_dir: /scripts
+    environment:
+      TARGET: http://server:3000/ping/stream
+      DURATION: ${DURATION:-30s}
+      VUS: ${VUS:-20}
+      RESPONSE_BYTES: ${RESPONSE_BYTES:-256}
+      SERVER_DELAY_MS: ${SERVER_DELAY_MS:-0}
+      STREAM_COUNT: ${STREAM_COUNT:-20}
+    command: run k6/rest-stream-benchmark.js

@@ -32,7 +32,61 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Start the benchmark server
+## Run everything in Docker Desktop (recommended for comparisons)
+
+No local Node/Python/k6 install required, just Docker Desktop.
+
+1. Build and start the benchmark server (gRPC `50051` + REST `3000`):
+
+   ```bash
+   docker compose up -d --build server
+   ```
+
+2. Run any benchmark against it with `docker compose run --rm <service>`,
+   overriding variables on the command line. The four services map to the
+   streaming/non-streaming x gRPC/REST matrix:
+
+   | Service        | Transport | Streaming |
+   |----------------|-----------|-----------|
+   | `grpc`         | gRPC      | no        |
+   | `rest`         | REST      | no        |
+   | `grpc-stream`  | gRPC      | yes       |
+   | `rest-stream`  | REST      | yes       |
+
+   ```bash
+   # Non-streaming, vary RPS and RESPONSE_BYTES:
+   RPS=200 RESPONSE_BYTES=1024 docker compose run --rm grpc
+   RPS=200 RESPONSE_BYTES=1024 docker compose run --rm rest
+
+   # Streaming, vary VUS, RESPONSE_BYTES and STREAM_COUNT:
+   VUS=50 RESPONSE_BYTES=1024 STREAM_COUNT=30 docker compose run --rm grpc-stream
+   VUS=50 RESPONSE_BYTES=1024 STREAM_COUNT=30 docker compose run --rm rest-stream
+   ```
+
+   Overridable variables (all optional): `DURATION`, `RPS` (unary only),
+   `VUS` (streaming only), `PRE_ALLOCATED_VUS`/`MAX_VUS` (unary only),
+   `RESPONSE_BYTES`, `SERVER_DELAY_MS`, `STREAM_COUNT` (streaming only).
+
+3. Stop the server when done:
+
+   ```bash
+   docker compose down
+   ```
+
+Equivalent npm shortcuts: `npm run docker:up`, `npm run docker:grpc`,
+`npm run docker:rest`, `npm run docker:grpc:stream`,
+`npm run docker:rest:stream`, `npm run docker:down`.
+
+To save a run's summary, add `--summary-export`, e.g.:
+
+```bash
+RPS=200 docker compose run --rm grpc run --summary-export=reports/grpc-run.json k6/grpc-benchmark.js
+```
+
+(`./reports` on the host is mounted into the k6 container at
+`/scripts/reports`, so the file appears in your local `reports/` folder.)
+
+## Start the benchmark server (without Docker)
 
 ```bash
 npm start
@@ -182,4 +236,6 @@ k6/
   rest-stream-benchmark.js   REST "streaming" (NDJSON) benchmark
 scripts/
   stream-report.js           runs stream benchmarks and generates final report
+Dockerfile                   builds the combined server image for Docker Desktop
+docker-compose.yml            server + k6 (grpc/rest/grpc-stream/rest-stream) services
 ```

@@ -17,7 +17,14 @@
     "bench:rest:stream:load": "BENCH_SERVER_CMD=python3 BENCH_SERVER_ARGS='src/server.py' node scripts/run-benchmark.js -- k6 run -e DURATION=60s -e RPS=100 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=300 -e STREAM_COUNT=20 k6/rest-stream-benchmark.js",
     "bench:grpc:stream": "npm run bench:grpc:stream:load",
     "bench:fastapi:stream": "npm run bench:rest:stream:load",
-    "bench:stream:report": "node scripts/stream-report.js"
+    "bench:stream:report": "node scripts/stream-report.js",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up -d --build server",
+    "docker:down": "docker compose down",
+    "docker:grpc": "docker compose run --rm grpc",
+    "docker:rest": "docker compose run --rm rest",
+    "docker:grpc:stream": "docker compose run --rm grpc-stream",
+    "docker:rest:stream": "docker compose run --rm rest-stream"
   },
   "keywords": [
     "grpc",
